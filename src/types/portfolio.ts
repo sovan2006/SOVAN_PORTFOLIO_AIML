@@ -20,6 +20,8 @@ export interface Project {
   githubUrl: string;
   liveDemoUrl?: string;
   featured?: boolean;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export type SkillCategory = 

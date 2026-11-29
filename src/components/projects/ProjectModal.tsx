@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Image from "next/image";
 import { Project } from "@/types/portfolio";
 import { X, Github, ExternalLink, Cpu, CheckCircle2, AlertCircle, Sparkles, Layers, ArrowRight } from "lucide-react";
 
@@ -60,6 +61,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <X className="w-5 h-5" />
           </button>
         </div>
+
+        {/* Large 16:9 Project Cover Visual */}
+        {project.imageUrl && (
+          <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-midnight border border-midnight-border/80 shadow-inner">
+            <Image
+              src={project.imageUrl}
+              alt={project.imageAlt || `${project.title} - Silver Tech 3D Architecture Visual`}
+              fill
+              priority
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight/60 via-transparent to-transparent pointer-events-none" />
+          </div>
+        )}
 
         {/* Metrics Banner */}
         {project.metrics && project.metrics.length > 0 && (

@@ -120,6 +120,8 @@ interface ProjectItem {
   githubUrl: string;
   liveDemoUrl?: string;
   metrics?: { label: string; value: string }[];
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 const projects: ProjectItem[] = [
@@ -141,7 +143,9 @@ const projects: ProjectItem[] = [
     tone: "green",
     githubUrl: "https://github.com/sovan2006/plant-disease-detection",
     liveDemoUrl: "https://plant-disease-detection.up.railway.app",
-    metrics: [{ label: "Accuracy", value: "95.7%" }, { label: "Dataset Size", value: "54,305+ Images" }, { label: "Classes", value: "38 Pathologies" }]
+    metrics: [{ label: "Accuracy", value: "95.7%" }, { label: "Dataset Size", value: "54,305+ Images" }, { label: "Classes", value: "38 Pathologies" }],
+    imageUrl: "/assets/projects/plant-disease-detection.jpg",
+    imageAlt: "AI-Powered Plant Disease Detection - 3D leaf pathology scanning interface with confidence score HUD"
   },
   {
     id: "ai-knowledge-assistant-rag",
@@ -161,7 +165,9 @@ const projects: ProjectItem[] = [
     tone: "cyan",
     githubUrl: "https://github.com/sovan2006/ai-knowledge-assistant-rag",
     liveDemoUrl: "https://rag-knowledge-assistant.streamlit.app",
-    metrics: [{ label: "Search Strategy", value: "Hybrid (Dense + BM25)" }, { label: "Fusion", value: "RRF Algorithm" }]
+    metrics: [{ label: "Search Strategy", value: "Hybrid (Dense + BM25)" }, { label: "Fusion", value: "RRF Algorithm" }],
+    imageUrl: "/assets/projects/ai-knowledge-assistant-rag.jpg",
+    imageAlt: "AI Knowledge Assistant (RAG) - 3D holographic document intelligence and vector retrieval graph"
   },
   {
     id: "sonar-rock-vs-mine-prediction",
@@ -180,7 +186,9 @@ const projects: ProjectItem[] = [
     ],
     tone: "magenta",
     githubUrl: "https://github.com/sovan2006/sonar-rock-vs-mine-prediction",
-    metrics: [{ label: "Model", value: "Logistic Regression" }, { label: "Inputs", value: "60 Freq Bands" }]
+    metrics: [{ label: "Model", value: "Logistic Regression" }, { label: "Inputs", value: "60 Freq Bands" }],
+    imageUrl: "/assets/projects/sonar-rock-vs-mine-prediction.jpg",
+    imageAlt: "SONAR: Rock vs. Mine Prediction - Underwater acoustic chirp frequency scanning visualization"
   },
   {
     id: "credit-card-fraud-detection",
@@ -199,7 +207,9 @@ const projects: ProjectItem[] = [
     ],
     tone: "blue",
     githubUrl: "https://github.com/sovan2006/credit-card-fraud-detection",
-    metrics: [{ label: "Imbalance Fix", value: "SMOTE Oversampling" }, { label: "Evaluation", value: "ROC-AUC & Confusion Matrix" }]
+    metrics: [{ label: "Imbalance Fix", value: "SMOTE Oversampling" }, { label: "Evaluation", value: "ROC-AUC & Confusion Matrix" }],
+    imageUrl: "/assets/projects/credit-card-fraud-detection.jpg",
+    imageAlt: "Credit Card Fraud Detection - 3D digital transaction ledger anomaly detection pulse"
   },
   {
     id: "yolo-agricultural-detection",
@@ -218,7 +228,9 @@ const projects: ProjectItem[] = [
     ],
     tone: "violet",
     githubUrl: "https://github.com/sovan2006/agricultural-yolo-detection",
-    metrics: [{ label: "Model Family", value: "YOLO Deep Vision" }, { label: "Training", value: "Kaggle / Colab GPU" }]
+    metrics: [{ label: "Model Family", value: "YOLO Deep Vision" }, { label: "Training", value: "Kaggle / Colab GPU" }],
+    imageUrl: "/assets/projects/yolo-agricultural-detection.jpg",
+    imageAlt: "Agricultural YOLO Vision Pipeline - Real-time robotic crop detection with bounding boxes"
   },
   {
     id: "ai-interview-platform",
@@ -238,7 +250,9 @@ const projects: ProjectItem[] = [
     tone: "violet",
     githubUrl: "https://github.com/sovan2006/ai-interview-platform",
     liveDemoUrl: "https://github.com/sovan2006/ai-interview-platform",
-    metrics: [{ label: "Evaluation Latency", value: "< 1.4s" }, { label: "Feedback Accuracy", value: "94%" }]
+    metrics: [{ label: "Evaluation Latency", value: "< 1.4s" }, { label: "Feedback Accuracy", value: "94%" }],
+    imageUrl: "/assets/projects/ai-interview-platform.jpg",
+    imageAlt: "AI Interview Platform - Intelligent virtual mock interview studio with real-time waveform scoring"
   },
   {
     id: "bharat-translate-ai",
@@ -257,7 +271,9 @@ const projects: ProjectItem[] = [
     ],
     tone: "blue",
     githubUrl: "https://github.com/sovan2006/bharat-translate-ai",
-    metrics: [{ label: "Languages", value: "12+" }, { label: "BLEU Score", value: "38.4" }]
+    metrics: [{ label: "Languages", value: "12+" }, { label: "BLEU Score", value: "38.4" }],
+    imageUrl: "/assets/projects/bharat-translate-ai.jpg",
+    imageAlt: "BharatTranslate-AI - Multilingual Indic neural translation interface with script typography"
   },
   {
     id: "ai-text-summarizer",
@@ -276,7 +292,9 @@ const projects: ProjectItem[] = [
     ],
     tone: "violet",
     githubUrl: "https://github.com/sovan2006/ai-text-summarizer",
-    metrics: [{ label: "ROUGE-1 F1", value: "44.2" }, { label: "Speed", value: "1.2s/page" }]
+    metrics: [{ label: "ROUGE-1 F1", value: "44.2" }, { label: "Speed", value: "1.2s/page" }],
+    imageUrl: "/assets/projects/ai-text-summarizer.jpg",
+    imageAlt: "AI Text Summarizer - Transformer document synthesis and key takeaway extraction"
   },
   {
     id: "loan-approval-prediction",
@@ -295,7 +313,9 @@ const projects: ProjectItem[] = [
     ],
     tone: "cyan",
     githubUrl: "https://github.com/sovan2006/loan-approval-prediction",
-    metrics: [{ label: "Model Accuracy", value: "86.7%" }, { label: "Inference Time", value: "< 5ms" }]
+    metrics: [{ label: "Model Accuracy", value: "86.7%" }, { label: "Inference Time", value: "< 5ms" }],
+    imageUrl: "/assets/projects/loan-approval-prediction.jpg",
+    imageAlt: "Loan Approval Prediction - Explainable credit underwriting dashboard with SHAP decision support"
   }
 ];
 
@@ -793,8 +813,24 @@ export default function Home() {
                   onClick={() => setSelectedProject(project)}
                 >
                   <div className={`project-art ${project.tone}`}>
-                    <div className="project-grid-lines" />
-                    <Icon name={project.icon} size={index === 0 ? 72 : 48} />
+                    {project.imageUrl ? (
+                      <div className="project-image-wrapper">
+                        <Image
+                          src={project.imageUrl}
+                          alt={project.imageAlt || `${project.title} - Silver Tech 3D Architecture Visual`}
+                          fill
+                          sizes={index === 0 && filter === "All" ? "(max-width: 980px) 100vw, 60vw" : "(max-width: 980px) 100vw, 33vw"}
+                          priority={index < 2}
+                          className="project-cover-image"
+                        />
+                        <div className="project-image-overlay" />
+                      </div>
+                    ) : (
+                      <>
+                        <div className="project-grid-lines" />
+                        <Icon name={project.icon} size={index === 0 ? 72 : 48} />
+                      </>
+                    )}
                     <div className="art-chip">{project.category}</div>
                   </div>
                   <div className="project-content">
@@ -1122,9 +1158,22 @@ export default function Home() {
             >
               <Icon name="x" />
             </button>
-            <div className={`modal-hero ${selectedProject.tone}`}>
-              <Icon name={selectedProject.icon} size={76} />
-              <span>{selectedProject.category}</span>
+            <div className={`modal-hero ${selectedProject.tone}`} style={{ position: "relative", overflow: "hidden" }}>
+              {selectedProject.imageUrl ? (
+                <div style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+                  <Image
+                    src={selectedProject.imageUrl}
+                    alt={selectedProject.imageAlt || `${selectedProject.title} project illustration`}
+                    fill
+                    priority
+                    style={{ objectFit: "cover", objectPosition: "center" }}
+                  />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,18,32,0.88) 0%, rgba(11,18,32,0.2) 60%, rgba(11,18,32,0.4) 100%)" }} />
+                </div>
+              ) : (
+                <Icon name={selectedProject.icon} size={76} />
+              )}
+              <span style={{ position: "relative", zIndex: 2 }}>{selectedProject.category}</span>
             </div>
             <div className="modal-content">
               <div className="section-kicker">PROJECT OVERVIEW</div>

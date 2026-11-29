@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import fs from "fs";
+import path from "path";
 import { projectsData } from "../src/data/projectsData";
 import { skillsData } from "../src/data/skillsData";
 import { experienceData } from "../src/data/experienceData";
@@ -68,5 +70,21 @@ describe("Sovan Barik Portfolio Data Integrity", () => {
     expect(clean).toBe("alert('xss')Hello World!");
     expect(clean).not.toContain("<script>");
     expect(clean).not.toContain("<b>");
+  });
+
+  it("TC-006: each project must have a distinct, verified visual image asset and descriptive alt text", () => {
+    const seenImages = new Set<string>();
+    for (const project of projectsData) {
+      expect(project.imageUrl).toBeTruthy();
+      expect(project.imageAlt).toBeTruthy();
+      expect(project.imageAlt!.length).toBeGreaterThan(15);
+      expect(seenImages.has(project.imageUrl!)).toBe(false);
+      seenImages.add(project.imageUrl!);
+
+      // Assert physical file exists in public/
+      const diskPath = path.join(process.cwd(), "public", project.imageUrl!.replace(/^\//, ""));
+      expect(fs.existsSync(diskPath)).toBe(true);
+    }
+    expect(seenImages.size).toBe(9);
   });
 });

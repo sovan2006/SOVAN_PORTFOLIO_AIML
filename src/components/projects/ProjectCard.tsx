@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Project } from "@/types/portfolio";
 import { Github, ExternalLink, Sparkles, Layers, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -14,6 +15,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenModal }
     <div className="glass-card rounded-2xl p-6 border border-midnight-border glass-card-hover flex flex-col justify-between h-full group relative overflow-hidden">
       {/* Top ambient highlight line on hover */}
       <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-electric/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
+      {/* Optional 16:9 Project Visual Cover */}
+      {project.imageUrl && (
+        <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-4 bg-midnight-card border border-midnight-border/70">
+          <Image
+            src={project.imageUrl}
+            alt={project.imageAlt || `${project.title} cover image`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover object-center transform transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-transparent pointer-events-none" />
+        </div>
+      )}
 
       <div className="space-y-4">
         {/* Category & Status Banner */}

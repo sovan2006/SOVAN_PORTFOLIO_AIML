@@ -28,7 +28,9 @@ export const projectsData: Project[] = [
     ],
     githubUrl: "https://github.com/sovan2006/plant-disease-detection",
     liveDemoUrl: "https://plant-disease-detection.up.railway.app",
-    featured: true
+    featured: true,
+    imageUrl: "/assets/projects/plant-disease-detection.jpg",
+    imageAlt: "AI-Powered Plant Disease Detection - 3D leaf pathology scanning interface with confidence score HUD"
   },
   {
     id: "ai-knowledge-assistant-rag",
@@ -57,7 +59,9 @@ export const projectsData: Project[] = [
     ],
     githubUrl: "https://github.com/sovan2006/ai-knowledge-assistant-rag",
     liveDemoUrl: "https://rag-knowledge-assistant.streamlit.app",
-    featured: true
+    featured: true,
+    imageUrl: "/assets/projects/ai-knowledge-assistant-rag.jpg",
+    imageAlt: "AI Knowledge Assistant (RAG) - 3D holographic document intelligence and vector retrieval graph"
   },
   {
     id: "sonar-rock-vs-mine-prediction",
@@ -86,7 +90,9 @@ export const projectsData: Project[] = [
     ],
     githubUrl: "https://github.com/sovan2006/sonar-rock-vs-mine-prediction",
     liveDemoUrl: "https://github.com/sovan2006/sonar-rock-vs-mine-prediction",
-    featured: true
+    featured: true,
+    imageUrl: "/assets/projects/sonar-rock-vs-mine-prediction.jpg",
+    imageAlt: "SONAR Rock vs. Mine Prediction - Underwater acoustic chirp frequency scanning visualization"
   },
   {
     id: "credit-card-fraud-detection",
@@ -115,7 +121,9 @@ export const projectsData: Project[] = [
     ],
     githubUrl: "https://github.com/sovan2006/credit-card-fraud-detection",
     liveDemoUrl: "https://github.com/sovan2006/credit-card-fraud-detection",
-    featured: true
+    featured: true,
+    imageUrl: "/assets/projects/credit-card-fraud-detection.jpg",
+    imageAlt: "Credit Card Fraud Detection - 3D digital transaction ledger anomaly detection pulse"
   },
   {
     id: "yolo-agricultural-detection",
@@ -143,7 +151,9 @@ export const projectsData: Project[] = [
       { label: "Evaluation", value: "mAP / Precision / Recall" }
     ],
     githubUrl: "https://github.com/sovan2006/agricultural-yolo-detection",
-    featured: true
+    featured: true,
+    imageUrl: "/assets/projects/yolo-agricultural-detection.jpg",
+    imageAlt: "Agricultural YOLO Vision Pipeline - Real-time robotic crop detection with bounding boxes"
   },
   {
     id: "ai-interview-platform",
@@ -172,7 +182,9 @@ export const projectsData: Project[] = [
     ],
     githubUrl: "https://github.com/sovan2006/ai-interview-platform",
     liveDemoUrl: "https://github.com/sovan2006/ai-interview-platform",
-    featured: false
+    featured: false,
+    imageUrl: "/assets/projects/ai-interview-platform.jpg",
+    imageAlt: "AI Interview Platform - Intelligent virtual mock interview studio with real-time waveform scoring"
   },
   {
     id: "bharat-translate-ai",
@@ -200,7 +212,9 @@ export const projectsData: Project[] = [
       { label: "Latency", value: "220ms" }
     ],
     githubUrl: "https://github.com/sovan2006/bharat-translate-ai",
-    featured: false
+    featured: false,
+    imageUrl: "/assets/projects/bharat-translate-ai.jpg",
+    imageAlt: "BharatTranslate-AI - Multilingual Indic neural translation interface with script typography"
   },
   {
     id: "ai-text-summarizer",
@@ -228,7 +242,9 @@ export const projectsData: Project[] = [
       { label: "Speed", value: "1.2s/page" }
     ],
     githubUrl: "https://github.com/sovan2006/ai-text-summarizer",
-    featured: false
+    featured: false,
+    imageUrl: "/assets/projects/ai-text-summarizer.jpg",
+    imageAlt: "AI Text Summarizer - Transformer document synthesis and key takeaway extraction"
   },
   {
     id: "loan-approval-prediction",
@@ -237,7 +253,7 @@ export const projectsData: Project[] = [
     description:
       "An automated loan risk assessment model predicting applicant default likelihood while ensuring demographic fairness and explainable decision trees.",
     problem:
-      "Manual loan appraisal is slow and subjective, while opaque black-box scoring systems risk introducing algorithmic bias or failing regulatory transparency mandates.",
+      "Manual loan appraisal is slow and subjective, while opaque black-box models risk demographic bias and regulatory non-compliance.",
     solution:
       "Implemented a transparent ensemble classifier with Scikit-learn and LightGBM, augmented with feature importance analysis explaining every approval or decline.",
     architecture:
@@ -256,6 +272,8 @@ export const projectsData: Project[] = [
       { label: "Inference Time", value: "< 5ms" }
     ],
     githubUrl: "https://github.com/sovan2006/loan-approval-prediction",
-    featured: false
+    featured: false,
+    imageUrl: "/assets/projects/loan-approval-prediction.jpg",
+    imageAlt: "Loan Approval Prediction - Explainable credit underwriting dashboard with SHAP decision support"
   }
 ];
