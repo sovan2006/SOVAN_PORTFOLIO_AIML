@@ -160,7 +160,10 @@
 ## 📬 Contact & Connect
 
 - **Engineer:** Sovan Barik
-- **Email:** [sovanbarik.dev@gmail.com](mailto:sovanbarik.dev@gmail.com)
-- **GitHub:** [github.com/sovanbarik](https://github.com/sovanbarik)
-- **LinkedIn:** [linkedin.com/in/sovanbarik](https://linkedin.com/in/sovanbarik)
+- **Location:** Gurgaon, Haryana, India
+- **Email:** [sovanbarik07@gmail.com](mailto:sovanbarik07@gmail.com)
+- **Phone:** +91 96410 56162
+- **GitHub:** [github.com/sovan2006](https://github.com/sovan2006)
+- **LinkedIn:** [linkedin.com/in/sovan-barik-711bba326](https://linkedin.com/in/sovan-barik-711bba326)
+- **Kaggle:** [kaggle.com/sovanbarik](https://kaggle.com/sovanbarik)
 - **License:** MIT
