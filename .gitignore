@@ -9,6 +9,7 @@
 # Next.js build output
 /.next/
 /out/
+/.netlify/
 
 # Production build artifacts
 /build

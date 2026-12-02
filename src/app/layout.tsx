@@ -8,7 +8,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sovanbarik.dev"),
+  metadataBase: new URL("https://sovan-barik-portfolio.netlify.app"),
   title: "Sovan Barik | AI/ML Engineer & Full-Stack Developer",
   description:
     "Official portfolio of Sovan Barik — AI/ML Engineer and Full-Stack Developer specializing in Generative AI, RAG architectures, Computer Vision, and modern web platforms.",
