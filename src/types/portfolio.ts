@@ -15,6 +15,9 @@ export interface Project {
   architecture: string;
   keyFeatures: string[];
   category: ProjectCategory;
+  displayCategory?: "Generative AI" | "Computer Vision" | "Machine Learning" | "Full Stack AI";
+  icon?: "brain" | "spark" | "layers" | "database" | "code";
+  tone?: "blue" | "violet" | "cyan" | "magenta" | "green";
   tags: string[];
   metrics?: { label: string; value: string }[];
   githubUrl: string;

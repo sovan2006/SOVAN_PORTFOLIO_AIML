@@ -1,7 +1,9 @@
 "use client";
 
-import React, { FormEvent, useEffect, useState } from "react";
+import React, { FormEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { projectsData } from "@/data/projectsData";
+import { Project } from "@/types/portfolio";
 
 type IconName =
   | "arrow"
@@ -16,6 +18,8 @@ type IconName =
   | "linkedin"
   | "mail"
   | "menu"
+  | "phone"
+  | "pin"
   | "spark"
   | "terminal"
   | "x";
@@ -74,6 +78,15 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
       </>
     ),
     menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+    phone: (
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.6 2.8.7a2 2 0 0 1 1.8 2.1Z" />
+    ),
+    pin: (
+      <>
+        <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+        <circle cx="12" cy="11" r="2.2" />
+      </>
+    ),
     spark: (
       <>
         <path d="m12 3 1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3Z" />
@@ -106,219 +119,6 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   );
 }
 
-interface ProjectItem {
-  id: string;
-  title: string;
-  category: string;
-  icon: IconName;
-  problem: string;
-  solution: string;
-  architecture: string;
-  stack: string[];
-  features: string[];
-  tone: "blue" | "violet" | "cyan" | "magenta" | "green";
-  githubUrl: string;
-  liveDemoUrl?: string;
-  metrics?: { label: string; value: string }[];
-  imageUrl?: string;
-  imageAlt?: string;
-}
-
-const projects: ProjectItem[] = [
-  {
-    id: "plant-disease-detection",
-    title: "AI-Powered Plant Disease Detection",
-    category: "Computer Vision",
-    icon: "brain",
-    problem: "Early crop disease diagnosis is critical to prevent widespread agricultural harvest loss, yet expert pathology labs are inaccessible to most farmers.",
-    solution: "An EfficientNetB0 transfer learning web application trained on 54,305+ PlantVillage leaf images across 38 classes, delivering 95.7% accuracy with confidence scores.",
-    architecture: "PlantVillage Dataset (54,305+ images) -> Data Augmentation -> EfficientNetB0 Feature Extractor -> Flask Backend -> Railway Cloud Deployment",
-    stack: ["Python", "PyTorch", "EfficientNetB0", "Flask", "Railway"],
-    features: [
-      "95.7% classification accuracy across 38 distinct crop condition classes",
-      "Trained on the PlantVillage dataset (54,305+ images, 38 classes)",
-      "Instant confidence-scored predictions via interactive web interface",
-      "Live cloud deployment on Railway with sub-second inference"
-    ],
-    tone: "green",
-    githubUrl: "https://github.com/sovan2006/plant-disease-detection",
-    liveDemoUrl: "https://plant-disease-detection.up.railway.app",
-    metrics: [{ label: "Accuracy", value: "95.7%" }, { label: "Dataset Size", value: "54,305+ Images" }, { label: "Classes", value: "38 Pathologies" }],
-    imageUrl: "/assets/projects/plant-disease-detection.jpg",
-    imageAlt: "AI-Powered Plant Disease Detection - 3D leaf pathology scanning interface with confidence score HUD"
-  },
-  {
-    id: "ai-knowledge-assistant-rag",
-    title: "AI Knowledge Assistant (RAG)",
-    category: "Generative AI",
-    icon: "spark",
-    problem: "Standard LLMs hallucinate when asked specific questions about enterprise documents and cannot provide verified source citations.",
-    solution: "A Retrieval-Augmented Generation chatbot combining dense semantic search with BM25 via Reciprocal Rank Fusion to eliminate hallucinations.",
-    architecture: "Document Ingestion -> Recursive Text Chunking -> Vector Embeddings -> ChromaDB & FAISS -> Reciprocal Rank Fusion -> Groq / OpenAI / Gemini Backends -> Streamlit UI",
-    stack: ["LangChain", "Streamlit", "ChromaDB", "FAISS", "Groq / OpenAI / Gemini"],
-    features: [
-      "Reciprocal Rank Fusion (RRF) combining dense vector search and BM25",
-      "Recursive character chunking with persistent vector storage (ChromaDB / FAISS)",
-      "Multi-LLM backend flexibility supporting Groq, OpenAI, and Google Gemini",
-      "Source-attributed answers with strict ground-truth document citations"
-    ],
-    tone: "cyan",
-    githubUrl: "https://github.com/sovan2006/ai-knowledge-assistant-rag",
-    liveDemoUrl: "https://rag-knowledge-assistant.streamlit.app",
-    metrics: [{ label: "Search Strategy", value: "Hybrid (Dense + BM25)" }, { label: "Fusion", value: "RRF Algorithm" }],
-    imageUrl: "/assets/projects/ai-knowledge-assistant-rag.jpg",
-    imageAlt: "AI Knowledge Assistant (RAG) - 3D holographic document intelligence and vector retrieval graph"
-  },
-  {
-    id: "sonar-rock-vs-mine-prediction",
-    title: "SONAR: Rock vs. Mine Prediction",
-    category: "Machine Learning",
-    icon: "layers",
-    problem: "Distinguishing underwater explosive mines from natural rock structures is a critical maritime security challenge with subtle acoustic sensor signatures.",
-    solution: "A regularized Logistic Regression classification pipeline trained on 60 sensor frequency bands with comprehensive correlation analysis and confusion matrix validation.",
-    architecture: "60-Band Sonar Acoustic Signals -> Correlation Analysis -> Feature Preprocessing -> Logistic Regression -> Confusion Matrix & Precision-Recall",
-    stack: ["Python", "Scikit-Learn", "Logistic Regression", "NumPy", "Pandas"],
-    features: [
-      "60-band acoustic frequency signal analysis and preprocessing",
-      "Correlation matrix exploration isolating key acoustic frequencies",
-      "Logistic Regression classification model with high accuracy",
-      "Rigorous validation via confusion matrix and accuracy metrics"
-    ],
-    tone: "magenta",
-    githubUrl: "https://github.com/sovan2006/sonar-rock-vs-mine-prediction",
-    metrics: [{ label: "Model", value: "Logistic Regression" }, { label: "Inputs", value: "60 Freq Bands" }],
-    imageUrl: "/assets/projects/sonar-rock-vs-mine-prediction.jpg",
-    imageAlt: "SONAR: Rock vs. Mine Prediction - Underwater acoustic chirp frequency scanning visualization"
-  },
-  {
-    id: "credit-card-fraud-detection",
-    title: "Credit Card Fraud Detection",
-    category: "Machine Learning",
-    icon: "database",
-    problem: "Financial fraud represents an extreme class imbalance (<0.2%), where conventional models default to the majority class and miss fraudulent activity.",
-    solution: "A resilient classification pipeline applying feature scaling and SMOTE oversampling, benchmarked across multiple algorithms with ROC-AUC and Precision/Recall.",
-    architecture: "Transaction Stream -> Feature Scaling -> SMOTE Resampling -> Multi-Algorithm Classification -> Precision-Recall & ROC-AUC Validation",
-    stack: ["Python", "Scikit-Learn", "SMOTE", "Pandas", "NumPy"],
-    features: [
-      "Synthetic Minority Over-sampling Technique (SMOTE) resolving severe class imbalance",
-      "Multi-algorithm comparison across Scikit-learn models",
-      "Comprehensive evaluation: Precision, Recall, F1-score, ROC-AUC, and Confusion Matrix",
-      "Automated feature scaling and anomaly preprocessing pipeline"
-    ],
-    tone: "blue",
-    githubUrl: "https://github.com/sovan2006/credit-card-fraud-detection",
-    metrics: [{ label: "Imbalance Fix", value: "SMOTE Oversampling" }, { label: "Evaluation", value: "ROC-AUC & Confusion Matrix" }],
-    imageUrl: "/assets/projects/credit-card-fraud-detection.jpg",
-    imageAlt: "Credit Card Fraud Detection - 3D digital transaction ledger anomaly detection pulse"
-  },
-  {
-    id: "yolo-agricultural-detection",
-    title: "Agricultural YOLO Vision Pipeline",
-    category: "Computer Vision",
-    icon: "code",
-    problem: "Precision agriculture demands automated object detection robust against varying field lighting, foliage density, and camera orientations.",
-    solution: "Deep YOLO object detection models fine-tuned on agricultural datasets using PyTorch, Kaggle, and Google Colab GPUs during internship at Suvidha Foundation.",
-    architecture: "Agricultural Image Dataset -> Annotation & Augmentation -> YOLO Deep Vision Network -> GPU Experimentation (Kaggle/Colab) -> Validation (mAP)",
-    stack: ["Python", "PyTorch", "YOLO", "Computer Vision", "Kaggle", "Google Colab"],
-    features: [
-      "Fine-tuned YOLO-based deep architectures for agricultural object detection",
-      "Preprocessed and annotated large-scale image datasets for clean train/val splits",
-      "GPU-accelerated experimentation benchmarking accuracy, precision, recall, and mAP",
-      "Recognized with official Letter of Recommendation from Suvidha Foundation"
-    ],
-    tone: "violet",
-    githubUrl: "https://github.com/sovan2006/agricultural-yolo-detection",
-    metrics: [{ label: "Model Family", value: "YOLO Deep Vision" }, { label: "Training", value: "Kaggle / Colab GPU" }],
-    imageUrl: "/assets/projects/yolo-agricultural-detection.jpg",
-    imageAlt: "Agricultural YOLO Vision Pipeline - Real-time robotic crop detection with bounding boxes"
-  },
-  {
-    id: "ai-interview-platform",
-    title: "AI Interview Platform",
-    category: "Full Stack AI",
-    icon: "spark",
-    problem: "Technical interview preparation often lacks timely, structured, and objective performance feedback.",
-    solution: "An autonomous mock interview environment with Whisper speech-to-text, LLM rubric evaluation, and real-time scorecards.",
-    architecture: "Next.js App Router -> WebSocket Audio -> FastAPI Backend -> LangChain LLM Orchestration -> Whisper Speech-to-Text -> PostgreSQL Store",
-    stack: ["React", "FastAPI", "Python", "Whisper", "LangChain"],
-    features: [
-      "Dynamic difficulty adaptation based on candidate performance",
-      "Real-time audio transcription and voice sentiment assessment",
-      "Rubric-based technical and behavioral scoring analytics",
-      "Tailored question tracks for AI/ML, Full-Stack, and Systems"
-    ],
-    tone: "violet",
-    githubUrl: "https://github.com/sovan2006/ai-interview-platform",
-    liveDemoUrl: "https://github.com/sovan2006/ai-interview-platform",
-    metrics: [{ label: "Evaluation Latency", value: "< 1.4s" }, { label: "Feedback Accuracy", value: "94%" }],
-    imageUrl: "/assets/projects/ai-interview-platform.jpg",
-    imageAlt: "AI Interview Platform - Intelligent virtual mock interview studio with real-time waveform scoring"
-  },
-  {
-    id: "bharat-translate-ai",
-    title: "BharatTranslate-AI",
-    category: "Generative AI",
-    icon: "layers",
-    problem: "Language barriers and colloquial code-mixing limit access to digital services across diverse Indian linguistic regions.",
-    solution: "A fine-tuned neural translation and phonetic transliteration engine tailored for 12+ official Indic languages.",
-    architecture: "React Frontend -> Python REST API -> Hugging Face Transformers -> ONNX Runtime -> IndicNLP Tokenizer",
-    stack: ["Python", "PyTorch", "Transformers", "FastAPI", "React"],
-    features: [
-      "Zero-shot and few-shot translation across 12+ Indic languages",
-      "Phonetic script transliteration (Roman script to Devanagari, Bengali, etc.)",
-      "Code-mixed colloquial text normalization (Hinglish, Benglish)",
-      "Low-latency edge inference via ONNX model quantization"
-    ],
-    tone: "blue",
-    githubUrl: "https://github.com/sovan2006/bharat-translate-ai",
-    metrics: [{ label: "Languages", value: "12+" }, { label: "BLEU Score", value: "38.4" }],
-    imageUrl: "/assets/projects/bharat-translate-ai.jpg",
-    imageAlt: "BharatTranslate-AI - Multilingual Indic neural translation interface with script typography"
-  },
-  {
-    id: "ai-text-summarizer",
-    title: "AI Text Summarizer",
-    category: "Generative AI",
-    icon: "spark",
-    problem: "Professionals and researchers face information overload when digesting lengthy whitepapers and technical reports.",
-    solution: "A transformer-based abstractive and extractive summarization engine condensing complex documents into concise takeaways.",
-    architecture: "Document Input -> Chunked Window Aggregator -> BART/T5 Transformer -> Named Entity Filter -> Markdown Export",
-    stack: ["Python", "Hugging Face", "BART", "FastAPI", "React"],
-    features: [
-      "Configurable compression ratios (concise, balanced, in-depth)",
-      "Automatic key takeaways and named entity extraction",
-      "URL article scraping and document file upload support",
-      "Exportable formatted summary briefs"
-    ],
-    tone: "violet",
-    githubUrl: "https://github.com/sovan2006/ai-text-summarizer",
-    metrics: [{ label: "ROUGE-1 F1", value: "44.2" }, { label: "Speed", value: "1.2s/page" }],
-    imageUrl: "/assets/projects/ai-text-summarizer.jpg",
-    imageAlt: "AI Text Summarizer - Transformer document synthesis and key takeaway extraction"
-  },
-  {
-    id: "loan-approval-prediction",
-    title: "Loan Approval Prediction",
-    category: "Machine Learning",
-    icon: "database",
-    problem: "Manual loan appraisal is slow, while opaque black-box models risk demographic bias and regulatory non-compliance.",
-    solution: "An explainable underwriting pipeline leveraging LightGBM and TreeSHAP to deliver rapid, fair credit risk assessments.",
-    architecture: "Financial Data -> WoE Categorical Encoding -> LightGBM Estimator -> TreeSHAP Explainer -> Audit Dashboard",
-    stack: ["Python", "Scikit-Learn", "LightGBM", "SHAP", "Streamlit"],
-    features: [
-      "Instant multi-tier risk scoring (Approved, Manual Review, High Risk)",
-      "Fairness auditing across applicant demographic subgroups",
-      "Applicant credit simulation adjusting loan tenure and amounts",
-      "Sub-5ms inference latency per evaluation"
-    ],
-    tone: "cyan",
-    githubUrl: "https://github.com/sovan2006/loan-approval-prediction",
-    metrics: [{ label: "Model Accuracy", value: "86.7%" }, { label: "Inference Time", value: "< 5ms" }],
-    imageUrl: "/assets/projects/loan-approval-prediction.jpg",
-    imageAlt: "Loan Approval Prediction - Explainable credit underwriting dashboard with SHAP decision support"
-  }
-];
-
 const skillGroups = [
   {
     icon: "brain" as IconName,
@@ -350,9 +150,11 @@ const categories = ["All", "Generative AI", "Computer Vision", "Machine Learning
 
 export default function Home() {
   const [active, setActive] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [filter, setFilter] = useState("All");
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [formMessage, setFormMessage] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -360,11 +162,17 @@ export default function Home() {
   const [cliInput, setCliInput] = useState("");
   const [cliHistory, setCliHistory] = useState<string[]>([
     "Sovan Barik Silver Tech Terminal CLI [v1.0.0]",
-    "Type 'help' to inspect commands, or type 'skills', 'projects', 'contact'."
+    "Type 'help' to inspect commands, or click a quick command chip below."
   ]);
+  const cliEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+
       const sections = ["home", "about", "skills", "projects", "experience", "contact"];
       const current = sections.find((section) => {
         const el = document.getElementById(section);
@@ -375,9 +183,16 @@ export default function Home() {
       if (current) setActive(current);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (cliOpen && cliEndRef.current) {
+      cliEndRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [cliHistory, cliOpen]);
 
   // IntersectionObserver for .reveal elements with dynamic filter re-triggering
   useEffect(() => {
@@ -412,15 +227,39 @@ export default function Home() {
 
   useEffect(() => {
     document.body.style.overflow = selectedProject ? "hidden" : "";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        if (selectedProject) setSelectedProject(null);
+        else if (menuOpen) setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedProject]);
+  }, [selectedProject, menuOpen]);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText("sovanbarik07@gmail.com");
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const handleCopyEmail = async () => {
+    const email = "sovanbarik07@gmail.com";
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const textArea = document.createElement("textarea");
+        textArea.value = email;
+        textArea.style.position = "fixed";
+        textArea.style.opacity = "0";
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
+      }
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      setCopiedEmail(false);
+    }
   };
 
   const submitForm = async (e: FormEvent<HTMLFormElement>) => {
@@ -458,9 +297,9 @@ export default function Home() {
     }
   };
 
-  const handleCliSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const cmd = cliInput.trim().toLowerCase();
+  const runCliCommand = (rawCmd: string) => {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd) return;
     let reply = "";
     if (cmd === "help") {
       reply = "Commands: whoami, skills, projects, contact, clear, date";
@@ -478,18 +317,20 @@ export default function Home() {
       return;
     } else if (cmd === "date") {
       reply = `Current System Timestamp: ${new Date().toISOString()}`;
-    } else if (cmd) {
+    } else {
       reply = `Unknown command: '${cmd}'. Type 'help' for available commands.`;
     }
-
-    if (cmd) {
-      setCliHistory((prev) => [...prev, `sovan@ai:~$ ${cliInput}`, reply]);
-    }
+    setCliHistory((prev) => [...prev, `sovan@ai:~$ ${rawCmd.trim()}`, reply]);
     setCliInput("");
   };
 
-  const shownProjects = projects.filter(
-    (project) => filter === "All" || project.category === filter
+  const handleCliSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    runCliCommand(cliInput);
+  };
+
+  const shownProjects = projectsData.filter(
+    (project) => filter === "All" || (project.displayCategory || project.category) === filter
   );
 
   return (
@@ -499,7 +340,8 @@ export default function Home() {
       </a>
 
       {/* Navigation Header */}
-      <header className="nav-wrap">
+      <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>
+        <div className="nav-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
         <nav className="nav container" aria-label="Main navigation">
           <a className="brand" href="#home" aria-label="Sovan Barik home">
             <span>S</span>SOVAN<span className="brand-dot">.</span>
@@ -593,7 +435,8 @@ export default function Home() {
                   type="button"
                   onClick={() => setCliOpen(!cliOpen)}
                   className="social-link"
-                  style={{ background: "none", border: "none", cursor: "pointer" }}
+                  style={{ cursor: "pointer" }}
+                  aria-expanded={cliOpen}
                   title="Toggle interactive terminal CLI"
                 >
                   <Icon name="terminal" /> CLI Console
@@ -607,11 +450,15 @@ export default function Home() {
                 <div className="frame-label">
                   <span /> SYSTEM.ONLINE
                 </div>
-                <img
-                  src="/assets/sovan-silver-tech-hero.png"
-                  alt="Illustrated developer in a silver hoodie working beside an AI robot companion"
-                  className="w-full h-auto object-cover"
-                />
+                <div className="visual-img-box">
+                  <Image
+                    src="/assets/sovan-silver-tech-hero.png"
+                    alt="Illustrated developer in a silver hoodie working beside an AI robot companion"
+                    fill
+                    priority
+                    sizes="(max-width: 680px) 100vw, (max-width: 980px) 48vw, 560px"
+                  />
+                </div>
                 <div className="float-card fc-code">
                   <span>AI_MODEL.PY</span>
                   <code>model.predict(data)</code>
@@ -641,25 +488,15 @@ export default function Home() {
 
         {/* Optional Collapsible Interactive Terminal */}
         {cliOpen && (
-          <section className="container py-8 reveal">
-            <div
-              style={{
-                background: "#080b18",
-                border: "1px solid rgba(100,116,139,.3)",
-                borderRadius: "14px",
-                padding: "20px",
-                color: "#e2e8f0",
-                fontFamily: "monospace",
-                boxShadow: "0 20px 50px rgba(15,23,42,.2)"
-              }}
-            >
+          <section className="container py-8 reveal visible cli-drawer">
+            <div className="cli-box">
               <div
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
                   borderBottom: "1px solid rgba(255,255,255,.1)",
-                  paddingBottom: "8px",
+                  paddingBottom: "10px",
                   marginBottom: "12px",
                   fontSize: "12px",
                   color: "#94a3b8"
@@ -667,21 +504,40 @@ export default function Home() {
               >
                 <span>sovan@ai-developer-terminal:~</span>
                 <button
+                  type="button"
+                  aria-label="Close terminal console"
                   onClick={() => setCliOpen(false)}
                   style={{ background: "none", border: "none", color: "#94a3b8", cursor: "pointer" }}
                 >
                   <Icon name="x" size={14} />
                 </button>
               </div>
-              <div style={{ maxHeight: "200px", overflowY: "auto", fontSize: "13px", lineHeight: "1.6" }}>
-                {cliHistory.map((item, idx) => (
-                  <div key={idx}>{item}</div>
+              <div className="cli-chips">
+                {["help", "whoami", "skills", "projects", "contact", "clear"].map((cmd) => (
+                  <button
+                    key={cmd}
+                    type="button"
+                    className="cli-chip"
+                    onClick={() => runCliCommand(cmd)}
+                  >
+                    {cmd}
+                  </button>
                 ))}
+              </div>
+              <div style={{ maxHeight: "200px", overflowY: "auto", fontSize: "13px", lineHeight: "1.65" }}>
+                {cliHistory.map((item, idx) => (
+                  <div key={idx} style={{ color: item.startsWith("sovan@ai") ? "#38bdf8" : "#e2e8f0" }}>
+                    {item}
+                  </div>
+                ))}
+                <div ref={cliEndRef} />
               </div>
               <form onSubmit={handleCliSubmit} style={{ display: "flex", gap: "8px", marginTop: "12px" }}>
                 <span style={{ color: "#38bdf8" }}>sovan@ai:~$</span>
                 <input
                   type="text"
+                  autoFocus
+                  aria-label="Terminal command input"
                   value={cliInput}
                   onChange={(e) => setCliInput(e.target.value)}
                   placeholder="type command (e.g. 'help', 'skills')..."
@@ -691,7 +547,7 @@ export default function Home() {
                     border: "none",
                     outline: "none",
                     color: "white",
-                    fontFamily: "monospace"
+                    fontFamily: "inherit"
                   }}
                 />
               </form>
@@ -757,7 +613,11 @@ export default function Home() {
             </div>
             <div className="skills-grid">
               {skillGroups.map((group, index) => (
-                <article className="skill-card reveal" key={group.title}>
+                <article
+                  className="skill-card reveal"
+                  key={group.title}
+                  style={{ transitionDelay: `${index * 65}ms` }}
+                >
                   <div className="skill-top">
                     <div className="skill-icon">
                       <Icon name={group.icon} size={24} />
@@ -793,61 +653,83 @@ export default function Home() {
 
             {/* Filter Buttons */}
             <div className="filters reveal" role="group" aria-label="Filter projects">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  className={filter === category ? "active" : ""}
-                  onClick={() => setFilter(category)}
-                >
-                  {category}
-                </button>
-              ))}
+              {categories.map((category) => {
+                const count =
+                  category === "All"
+                    ? projectsData.length
+                    : projectsData.filter((p) => (p.displayCategory || p.category) === category).length;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    className={filter === category ? "active" : ""}
+                    onClick={() => setFilter(category)}
+                  >
+                    {category} ({count})
+                  </button>
+                );
+              })}
             </div>
 
             {/* Projects Grid */}
-            <div className="project-grid">
-              {shownProjects.map((project, index) => (
-                <article
-                  className={`project-card reveal ${index === 0 && filter === "All" ? "featured" : ""}`}
-                  key={project.title}
-                  onClick={() => setSelectedProject(project)}
-                >
-                  <div className={`project-art ${project.tone}`}>
-                    {project.imageUrl ? (
-                      <div className="project-image-wrapper">
-                        <Image
-                          src={project.imageUrl}
-                          alt={project.imageAlt || `${project.title} - Silver Tech 3D Architecture Visual`}
-                          fill
-                          sizes={index === 0 && filter === "All" ? "(max-width: 980px) 100vw, 60vw" : "(max-width: 980px) 100vw, 33vw"}
-                          priority={index < 2}
-                          className="project-cover-image"
-                        />
-                        <div className="project-image-overlay" />
-                      </div>
-                    ) : (
-                      <>
-                        <div className="project-grid-lines" />
-                        <Icon name={project.icon} size={index === 0 ? 72 : 48} />
-                      </>
-                    )}
-                    <div className="art-chip">{project.category}</div>
-                  </div>
-                  <div className="project-content">
-                    <div className="project-number">0{projects.indexOf(project) + 1}</div>
-                    <h3>{project.title}</h3>
-                    <p>{project.problem}</p>
-                    <div className="tag-list">
-                      {project.stack.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
+            <div className={`project-grid ${filter !== "All" ? "filtered" : ""}`}>
+              {shownProjects.map((project, index) => {
+                const isFeatured = index === 0 && filter === "All";
+                const isDuo = (index === 1 || index === 2) && filter === "All";
+                const categoryLabel = project.displayCategory || project.category;
+                return (
+                  <article
+                    className={`project-card reveal ${isFeatured ? "featured" : ""} ${isDuo ? "duo" : ""}`}
+                    key={project.id}
+                    style={{ transitionDelay: `${Math.min(index, 5) * 65}ms` }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`View case study for ${project.title}`}
+                    onClick={() => setSelectedProject(project)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedProject(project);
+                      }
+                    }}
+                  >
+                    <div className={`project-art ${project.tone || "blue"}`}>
+                      {project.imageUrl ? (
+                        <div className="project-image-wrapper">
+                          <Image
+                            src={project.imageUrl}
+                            alt={project.imageAlt || `${project.title} - Silver Tech 3D Architecture Visual`}
+                            fill
+                            sizes={isFeatured ? "(max-width: 980px) 100vw, 60vw" : isDuo ? "(max-width: 980px) 100vw, 50vw" : "(max-width: 980px) 100vw, 33vw"}
+                            priority={index < 2}
+                            className="project-cover-image"
+                          />
+                          <div className="project-image-overlay" />
+                        </div>
+                      ) : (
+                        <>
+                          <div className="project-grid-lines" />
+                          <Icon name={project.icon || "spark"} size={isFeatured ? 72 : 48} />
+                        </>
+                      )}
+                      <div className="art-chip">{categoryLabel}</div>
                     </div>
-                    <button className="text-link">
-                      View case study <Icon name="arrow" size={17} />
-                    </button>
-                  </div>
-                </article>
-              ))}
+                    <div className="project-content">
+                      <div className="project-number">0{projectsData.indexOf(project) + 1}</div>
+                      <h3>{project.title}</h3>
+                      <p>{project.problem}</p>
+                      <div className="tag-list">
+                        {project.tags.slice(0, 5).map((tag) => (
+                          <span key={tag}>{tag}</span>
+                        ))}
+                      </div>
+                      <span className="text-link">
+                        View case study <Icon name="arrow" size={17} />
+                      </span>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -1010,9 +892,13 @@ export default function Home() {
                     {copiedEmail ? "Copied" : "Copy"}
                   </button>
                 </div>
-                <div style={{ marginTop: "12px", display: "flex", gap: "16px", flexWrap: "wrap", fontSize: "13px", color: "var(--text-secondary)" }}>
-                  <span>📍 Gurgaon, Haryana, India</span>
-                  <span>📞 +91 96410 56162</span>
+                <div className="contact-meta-row">
+                  <span className="contact-meta-pill">
+                    <Icon name="pin" size={14} /> Gurgaon, Haryana, India
+                  </span>
+                  <span className="contact-meta-pill">
+                    <Icon name="phone" size={14} /> +91 96410 56162
+                  </span>
                 </div>
                 <div className="social-buttons" style={{ marginTop: "16px" }}>
                   <a
@@ -1158,7 +1044,7 @@ export default function Home() {
             >
               <Icon name="x" />
             </button>
-            <div className={`modal-hero ${selectedProject.tone}`} style={{ position: "relative", overflow: "hidden" }}>
+            <div className={`modal-hero ${selectedProject.tone || "blue"}`}>
               {selectedProject.imageUrl ? (
                 <div style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
                   <Image
@@ -1168,12 +1054,14 @@ export default function Home() {
                     priority
                     style={{ objectFit: "cover", objectPosition: "center" }}
                   />
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,18,32,0.88) 0%, rgba(11,18,32,0.2) 60%, rgba(11,18,32,0.4) 100%)" }} />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,18,32,0.82) 0%, rgba(11,18,32,0.12) 55%, rgba(11,18,32,0.28) 100%)" }} />
                 </div>
               ) : (
-                <Icon name={selectedProject.icon} size={76} />
+                <Icon name={selectedProject.icon || "spark"} size={76} />
               )}
-              <span style={{ position: "relative", zIndex: 2 }}>{selectedProject.category}</span>
+              <span style={{ position: "relative", zIndex: 2 }}>
+                {selectedProject.displayCategory || selectedProject.category}
+              </span>
             </div>
             <div className="modal-content">
               <div className="section-kicker">PROJECT OVERVIEW</div>
@@ -1230,7 +1118,7 @@ export default function Home() {
 
               <h4>Key capabilities</h4>
               <ul className="feature-list">
-                {selectedProject.features.map((feature) => (
+                {selectedProject.keyFeatures.map((feature) => (
                   <li key={feature}>
                     <Icon name="check" size={16} />
                     {feature}
@@ -1240,7 +1128,7 @@ export default function Home() {
 
               <h4>Technology</h4>
               <div className="tag-list">
-                {selectedProject.stack.map((tag) => (
+                {selectedProject.tags.map((tag) => (
                   <span key={tag}>{tag}</span>
                 ))}
               </div>
